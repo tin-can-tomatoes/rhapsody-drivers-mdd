@@ -7,7 +7,7 @@ explains how to install, use and rebuild it.
 
 | Driver | Directory | Hardware | Status |
 |---|---|---|---|
-| PPCSnapper 0.1 (sound) | [`PPCSnapper/`](PPCSnapper/) | TAS3004 ("snapper") codec, output only (44.1 kHz, 16-bit, stereo) | Reported working on the owner's MDD: internal speaker, volume from the Sound preferences, loading at boot. The keyboard's volume keys do not work. Headphones and line-out untested. |
+| PPCSnapper 0.1 (sound) | [`PPCSnapper/`](PPCSnapper/) | TAS3004 ("snapper") codec, output only (44.1 kHz, 16-bit, stereo) | Reported working on the owner's MDD: internal speaker, volume from the Sound preferences, loading at boot, and installing from the package on a clean installation. The keyboard's volume keys do not work. Headphones and line-out untested. |
 
 ## Getting the drivers
 
