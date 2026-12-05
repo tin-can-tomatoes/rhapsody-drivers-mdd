@@ -1,0 +1,13 @@
+"Title" = "TAS3004 Audio (Power Mac G4 MDD)";
+"Family" = "Audio";
+"Location" = "";
+"Instance" = "0";
+"Version" = "0.1";
+"Driver Name" = "PPCSnapper";
+"Class Names" = "PPCSnapper";
+"Server Name" = "PPCSnapper";
+"Debug Level" = "1";
+"Initial Attenuation" = "-24";
+"Poll Interval" = "20";
+"Headphone Detect" = "Yes";
+"Probe Only" = "No";

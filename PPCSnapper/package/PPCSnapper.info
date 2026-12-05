@@ -1,0 +1,18 @@
+# Installer information for the PPCSnapper sound driver package
+Title		PPCSnapper TAS3004 Sound Driver
+Version		0.1
+Description	Sound driver for the Power Mac G4 MDD (TAS3004 codec) under Mac OS X Server 1.2 / Rhapsody 5.6. Installs /private/Drivers/ppc/PPCSnapper.config and tools in /usr/local/snapper/PPCSnapper-tools, and adds "driverLoader D=PPCSnapper" to /etc/startup/0700_Devices (the original is kept as 0700_Devices.pre-snapper). Nothing is loaded by the installation: restart the computer to start the driver. On computers without a TAS3004 the driver logs a line and declines. To remove: as root, sh /usr/local/snapper/PPCSnapper-tools/snapper-uninstall.sh, then restart.
+DeleteWarning	Deleting this package removes the PPCSnapper sound driver. A driver that is already running stays loaded until the next restart.
+
+# These fields are used for the installed and floppy locations
+DefaultLocation		/
+Relocatable		NO
+Diskname		PPCSnapper #%d
+
+# Other fields
+NeedsAuthorization	YES
+Application		NO
+LibrarySubdirectory	Standard
+InstallOnly		NO
+DisableStop		NO
+LongFilenames		YES

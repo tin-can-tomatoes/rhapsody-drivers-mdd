@@ -1,0 +1,19 @@
+#!/bin/sh
+# PPCSnapper post-delete (run by Installer.app's Delete after it removes the
+# files): stop loading at boot.  Never unloads a running driver.
+F=/etc/startup/0700_Devices
+B=/etc/startup/0700_Devices.pre-snapper
+T=/tmp/snapper.$$
+if grep 'D=PPCSnapper' $F >/dev/null 2>&1; then
+    grep -v 'driverLoader D=PPCSnapper' $F > $T
+    if [ -f $B ] && cmp -s $T $B; then cp -p $B $F; else cp $T $F; fi
+    rm -f $T
+fi
+if [ -f $B ] && cmp -s $F $B; then rm -f $B; fi
+rmdir /usr/local/snapper/PPCSnapper-tools /usr/local/snapper 2>/dev/null
+# Installer.app's Delete also removes directories of the package's bom that
+# end up empty; on a stock system /usr/local is empty, so put it back.
+if [ ! -d /usr/local ]; then
+    mkdir -m 755 /usr/local && chown root.wheel /usr/local
+fi
+exit 0

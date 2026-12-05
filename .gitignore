@@ -1,0 +1,16 @@
+# Build products (the driver is built inside Rhapsody; binaries go in the release)
+PPCSnapper/PPCSnapper.drvproj/PPCSnapper.config/
+PPCSnapper/PPCSnapper.drvproj/obj/
+PPCSnapper/PPCSnapper.drvproj/sym/
+PPCSnapper/PPCSnapper.drvproj/PPCSnapper.lksproj/obj/
+PPCSnapper/PPCSnapper.drvproj/PPCSnapper.lksproj/sym/
+*.o
+*.ofile
+*_reloc
+*_reloc.unstripped
+PPCSnapper/host_test/sn_test
+PPCSnapper/sndtest/sndtest
+
+# Release assets, if copied here
+*.tar
+*.pkg/

@@ -1,0 +1,25 @@
+#!/bin/sh
+# PPCSnapper post-install: make the driver load at boot.
+# Adds "driverLoader D=PPCSnapper" after the PPCAwacs/Burgundy block of
+# /etc/startup/0700_Devices, keeping the unmodified file as
+# /etc/startup/0700_Devices.pre-snapper.  Safe to run more than once.
+# It does not load the driver now; a restart does.
+F=/etc/startup/0700_Devices
+B=/etc/startup/0700_Devices.pre-snapper
+T=/tmp/snapper.$$
+if grep 'D=PPCSnapper' $F >/dev/null 2>&1; then
+    echo "PPCSnapper: loading at boot is already enabled in $F"
+    exit 0
+fi
+cp -p $F $B || exit 1
+awk '{ print } /driverLoader D=drvPPCBurgundy/ { getline; print; print "    driverLoader D=PPCSnapper"; }' $F > $T
+if grep 'D=PPCSnapper' $T >/dev/null 2>&1; then
+    cp $T $F
+    rm -f $T
+    echo "PPCSnapper: enabled loading at boot (original saved as $B); restart to start the driver"
+    exit 0
+fi
+rm -f $T
+echo "PPCSnapper: could not find the drvPPCBurgundy line in $F; boot loading NOT enabled."
+echo "PPCSnapper: add the line 'driverLoader D=PPCSnapper' to $F by hand."
+exit 1
