@@ -31,4 +31,11 @@ kernel and display patches) is the job of the patchers:
 
 QEMU drivers live in rhapsody-drivers-qemu.
 
-No licence has been chosen for this code yet.
+Copyright (c) 2026 tomatoes. This program is free software; you can redistribute it
+and/or modify it under the terms of the GNU General Public License as published
+by the Free Software Foundation; either version 2 of the License, or (at your
+option) any later version. It is distributed without any warranty; see
+[LICENSE](LICENSE). The KeyWest I2C write routine in PPCSnapper's
+`snapper_hw.c` is adapted from the Linux kernel's
+`arch/powerpc/platforms/powermac/low_i2c.c`, copyright (C) 2003-2005 Ben.
+Herrenschmidt, which is why this repository is under the GPL.

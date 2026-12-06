@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
  * snapper_hw.c - hardware layer of the PPCSnapper sound driver
  * (TAS3004 "snapper" on KeyLargo I2S0, Power Mac G4 MDD, Rhapsody 5.6).
@@ -531,7 +532,13 @@ void sn_update_amps(int useDetect, int force)
     }
 }
 
-/* ---------- KeyWest I2C (polled, write only) ---------- */
+/* ---------- KeyWest I2C (polled, write only) ----------
+ *
+ * kw_wr() and kw_write() below are adapted from the Linux kernel's
+ * arch/powerpc/platforms/powermac/low_i2c.c (__kw_write_reg, kw_i2c_xfer,
+ * kw_i2c_handle_interrupt), Copyright (C) 2003-2005 Ben. Herrenschmidt
+ * (benh@kernel.crashing.org), licensed GPL-2.0-or-later.
+ */
 
 static unsigned int kw_reg(int r) { return snHW.kwPhys + r * snHW.kwStep; }
 static unsigned int kw_rd(int r) { return rd8(kw_reg(r)); }
