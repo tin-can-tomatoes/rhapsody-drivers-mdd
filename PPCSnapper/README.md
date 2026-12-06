@@ -11,7 +11,10 @@ beeps) are converted by Rhapsody's own audio code.
 Version 0.1. It was built and first tested in an emulator that has no
 TAS3004. On the owner's MDD it has since been reported working: sound from
 the internal speaker, volume set from the Sound preferences, and loading at
-boot. The keyboard's volume keys do not work. Headphones and line-out have not
+boot. On a system freshly installed from the patched installer disc
+(rhapsody-patcher-mdd-linux), the package was installed through the graphical
+Installer and sound worked after a restart (also the owner's report). The
+keyboard's volume keys do not work. Headphones and line-out have not
 been tested, so the headphone detection and speaker muting described above
 are unconfirmed on hardware. The driver binary in the release
 (`PPCSnapper.config/PPCSnapper_reloc`, 88596 bytes, MD5
